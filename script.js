@@ -70,3 +70,4 @@ function render() {
 
   emptyMessage.hidden = todos.length > 0;
 }
+
