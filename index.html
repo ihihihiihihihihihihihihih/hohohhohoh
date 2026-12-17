@@ -10,79 +10,55 @@
 <body>
   <main class="app">
     <header class="app-header">
-      <img class="app-icon" src="image/todo.svg" alt="深海魚">
+      <img class="app-icon" src="image/todo.svg" alt="深海魚のキャラクター">
       <div>
-        <p class="eyebrow">DEEP SEA DAILY</p>
         <h1>ふかいうみの ToDo</h1>
-        <p class="header-message">今日も自分のペースで、ひとつずつ。</p>
+        <p>今日も自分のペースでがんばろう！</p>
       </div>
     </header>
 
     <section class="daily-card">
-      <div class="daily-heading">
-        <span class="bubble">✦</span>
-        <h2>今日のコンディション</h2>
-      </div>
+      <h2>今日のコンディション</h2>
 
-      <div class="daily-grid">
-        <div class="daily-field">
-          <label for="mood-select">今日のきげん</label>
-          <select id="mood-select">
-            <option value="">きげんを選んでね</option>
-            <option value="😊 ごきげん">😊 ごきげん</option>
-            <option value="🙂 ふつう">🙂 ふつう</option>
-            <option value="😴 ねむい">😴 ねむい</option>
-            <option value="😟 ちょっとつかれた">😟 ちょっとつかれた</option>
-            <option value="😤 やる気いっぱい">😤 やる気いっぱい</option>
-          </select>
-        </div>
+      <label for="mood-select">今日のきげん</label>
+      <select id="mood-select">
+        <option value="ごきげん">ごきげん</option>
+        <option value="ふつう">ふつう</option>
+        <option value="ねむい">ねむい</option>
+        <option value="ちょっとつかれた">ちょっとつかれた</option>
+        <option value="やる気いっぱい">やる気いっぱい</option>
+      </select>
 
-        <div class="daily-field">
-          <label for="weather-input">今日の天気</label>
-          <input id="weather-input" type="text" maxlength="30" placeholder="例：晴れ ☀️">
-        </div>
-      </div>
-
-      <p class="save-note">きげんと天気はこのブラウザに保存されます。</p>
+      <label for="weather-input">今日の天気</label>
+      <input id="weather-input" type="text" placeholder="例：晴れ、くもり、雨">
     </section>
 
-    <section class="todo-card">
-      <div class="section-heading">
-        <span class="section-icon">🫧</span>
-        <div>
-          <h2>やることリスト</h2>
-          <p>終わったらチェックしてね！</p>
-        </div>
+    <form id="todo-form" class="todo-form">
+      <label for="todo-input">今日やること</label>
+      <div class="form-row">
+        <input id="todo-input" type="text" maxlength="100"
+          placeholder="やることを入力しよう" required>
+        <button type="submit">追加</button>
       </div>
+    </form>
 
-      <form id="todo-form" class="todo-form">
-        <label for="todo-input">新しいタスク</label>
-        <div class="form-row">
-          <input id="todo-input" type="text" maxlength="100" placeholder="やることを入力..." required>
-          <button type="submit" class="add-button">追加 ＋</button>
-        </div>
-      </form>
+    <section class="todo-section">
+      <h2>やることリスト</h2>
 
-      <div id="congrats-message" class="congrats-message" role="status" aria-live="polite" hidden>
-        <span class="congrats-star">✨</span>
-        <div>
-          <strong>おめでとう！</strong><br>
-          <span id="congrats-text">タスクをひとつ達成したね！</span>
-        </div>
+      <div id="congrats-message" class="congrats-message" hidden>
+        <p id="congrats-text">おめでとう！タスク完了！</p>
       </div>
 
       <ul id="todo-list" class="todo-list"></ul>
-
       <p id="empty-message" class="empty-message">
-        まだタスクはないよ。最初のひとつを追加してみよう！
+        まだToDoはありません。
       </p>
     </section>
 
     <footer>
-      <img src="image/todo.svg" alt="" class="footer-fish">
-      <span>あせらず、ゆっくり。今日もいい一日になりますように。</span>
+      <p>データはこのブラウザに保存されます。</p>
+      <p>深海魚と一緒に少しずつ進めよう！</p>
     </footer>
   </main>
 </body>
 </html>
-
