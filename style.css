@@ -1,91 +1,364 @@
+:root {
+  --purple: #9b83c7;
+  --purple-dark: #72579f;
+  --lavender: #eee8fa;
+  --ink: #514766;
+  --muted: #8d829f;
+  --line: #e7def4;
+  --shadow: 0 12px 32px rgba(100, 77, 139, .10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  margin: 20px;
-  background: #ff0000;
-  color: black;
+  margin: 0;
+  min-height: 100vh;
+  padding: 36px 18px;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 12%, rgba(213, 197, 244, .48), transparent 26%),
+    radial-gradient(circle at 92% 82%, rgba(207, 224, 246, .55), transparent 25%),
+    #f6f2fc;
+  font-family: Arial, "Noto Sans JP", sans-serif;
 }
 
 .app {
-  max-width: 650px;
+  width: min(100%, 680px);
+  margin: 0 auto;
 }
 
 .app-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 18px;
+  padding: 8px 10px 24px;
 }
 
 .app-icon {
-  width: 32px;
-  height: 32px;
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
 }
 
-/* ChatGPTのイラスト */
-.chatgpt-illustration {
-  display: block;
-  width: 100%;
-  max-width: 360px;
-  height: auto;
-  margin: 20px auto;
-  border-radius: 16px;
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .18em;
 }
 
 h1 {
-  font-size: 24px;
+  margin: 0;
+  color: var(--purple-dark);
+  font-size: clamp(23px, 5vw, 32px);
+  line-height: 1.3;
 }
 
-h2 {
+.header-message {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.daily-card,
+.todo-card {
+  padding: 23px 25px;
+  border: 1px solid rgba(224, 213, 241, .9);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .91);
+  box-shadow: var(--shadow);
+}
+
+.daily-card {
+  margin-bottom: 18px;
+  background: linear-gradient(135deg, #fff 0%, #f6f1ff 100%);
+}
+
+.daily-heading,
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.daily-heading h2,
+.section-heading h2 {
+  margin: 0;
   font-size: 18px;
-  margin-bottom: 4px;
+  color: var(--purple-dark);
+}
+
+.bubble,
+.section-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: var(--lavender);
+  color: var(--purple);
+}
+
+.daily-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.daily-field label,
+.todo-form label {
+  display: block;
+  margin-bottom: 7px;
+  color: #76688d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #ad96d5;
+  box-shadow: 0 0 0 3px rgba(173, 150, 213, .17);
+}
+
+input::placeholder {
+  color: #b7adc5;
+}
+
+.save-note {
+  margin: 11px 0 0;
+  color: #a096ae;
+  font-size: 11px;
+}
+
+.todo-card {
+  padding-top: 25px;
+}
+
+.section-heading {
+  margin-bottom: 21px;
+}
+
+.section-heading p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .todo-form {
-  margin: 20px 0;
-}
-
-.todo-form label {
-  display: block;
-  margin-bottom: 4px;
+  margin-bottom: 20px;
 }
 
 .form-row {
   display: flex;
-  gap: 4px;
+  gap: 9px;
 }
 
 .form-row input {
-  width: 230px;
-  max-width: 65%;
+  flex: 1;
 }
 
-.section-heading {
-  margin-top: 24px;
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.add-button {
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--purple);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background .2s, transform .2s;
+}
+
+.add-button:hover {
+  background: var(--purple-dark);
+  transform: translateY(-1px);
 }
 
 .todo-list {
-  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .todo-item {
-  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  border: 1px solid #eee8f6;
+  border-radius: 14px;
+  background: #fcfaff;
+  animation: appear .22s ease-out;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  accent-color: var(--purple);
+  cursor: pointer;
 }
 
 .todo-text {
-  display: inline-block;
-  vertical-align: middle;
-  max-width: 72%;
+  flex: 1;
+  min-width: 0;
   overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.completed {
+  background: #f5f1fa;
 }
 
 .completed .todo-text {
+  color: #a79db4;
   text-decoration: line-through;
 }
 
 .delete-button {
-  margin-left: 8px;
+  padding: 6px 10px;
+  border: 1px solid #eadff3;
+  border-radius: 9px;
+  background: #fff;
+  color: #9b83ad;
+  font-size: 12px;
+}
+
+.delete-button:hover {
+  border-color: #d8b9c9;
+  background: #fff5fa;
+  color: #a65e7e;
+}
+
+.empty-message {
+  margin: 0;
+  padding: 22px 12px;
+  border: 1px dashed #ded3ee;
+  border-radius: 14px;
+  color: #a096ae;
+  text-align: center;
+  font-size: 13px;
+}
+
+.congrats-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 17px;
+  padding: 13px 16px;
+  border: 1px solid #e4d6f8;
+  border-radius: 14px;
+  background: #f6efff;
+  color: var(--purple-dark);
+  animation: appear .3s ease-out;
+}
+
+.congrats-message strong {
+  font-size: 15px;
+}
+
+.congrats-message div span {
+  font-size: 12px;
+}
+
+.congrats-star {
+  font-size: 27px;
 }
 
 footer {
-  margin-top: 32px;
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 8px 0;
+  color: #9b91aa;
+  font-size: 11px;
+  text-align: center;
 }
+
+.footer-fish {
+  width: 28px;
+  height: 28px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 22px 13px;
+  }
+
+  .app-header {
+    gap: 10px;
+    padding-inline: 3px;
+  }
+
+  .app-icon {
+    width: 86px;
+    height: 86px;
+  }
+
+  .daily-card,
+  .todo-card {
+    padding: 19px 16px;
+    border-radius: 18px;
+  }
+
+  .daily-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-row {
+    gap: 7px;
+  }
+
+  .add-button {
+    padding: 0 13px;
+  }
+
+  .todo-item {
+    padding: 11px 10px;
+    gap: 8px;
+  }
+}
+
+
